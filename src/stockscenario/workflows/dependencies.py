@@ -61,9 +61,6 @@ class WorkflowDependencies:
         for module, targets in cls.DEPENDENCY_MAP.items():
             graph[module] = {
                 "targets": list(targets),
-                "weights": {
-                    target: cls.get_cascade_severity(module, target)
-                    for target in targets
-                },
+                "weights": {target: cls.get_cascade_severity(module, target) for target in targets},
             }
         return graph

@@ -55,7 +55,7 @@ class InventoryItem(BaseModel):
         dos = self.quantity_on_hand / self.demand_rate
         lead_time = max(float(self.lead_time_days), 1.0)
         ratio = dos / lead_time
-        score = 1.0 / (1.0 + (ratio ** 1.5))
+        score = 1.0 / (1.0 + (ratio**1.5))
 
         if self.quantity_on_hand < self.safety_stock:
             score = max(score, 0.65)
@@ -83,8 +83,4 @@ class InventoryState(BaseModel):
     @property
     def stockout_items(self) -> list[str]:
         """List item IDs that currently have zero inventory on hand."""
-        return [
-            item_id
-            for item_id, item in self.items.items()
-            if item.quantity_on_hand <= 0
-        ]
+        return [item_id for item_id, item in self.items.items() if item.quantity_on_hand <= 0]

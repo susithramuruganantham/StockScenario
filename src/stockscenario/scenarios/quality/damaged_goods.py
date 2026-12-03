@@ -118,7 +118,9 @@ class DamagedGoodsScenario:
                 ScenarioEvent(
                     event_type="damaged_goods_hold",
                     module="quality",
-                    severity="critical" if damage_percent >= 25.0 else ("high" if damage_percent >= 10.0 else "medium"),
+                    severity="critical"
+                    if damage_percent >= 25.0
+                    else ("high" if damage_percent >= 10.0 else "medium"),
                     timestamp=float(env.now),
                     affected_items=[item.item_id for item in selected_items],
                     impact_data={
@@ -155,7 +157,10 @@ class DamagedGoodsScenario:
                 impacted_orders: list[str] = []
                 for p_order in production_orders:
                     for mat_id, req_qty in p_order.input_materials.items():
-                        if mat_id in inv_state.items and inv_state.items[mat_id].quantity_on_hand < req_qty:
+                        if (
+                            mat_id in inv_state.items
+                            and inv_state.items[mat_id].quantity_on_hand < req_qty
+                        ):
                             p_order.status = "delayed"
                             p_order.end_date += float(max(1, quarantine_days))
                             impacted_orders.append(p_order.order_id)
@@ -204,7 +209,9 @@ class DamagedGoodsScenario:
 
         has_critical = any(e.severity == "critical" for e in events)
         status: ResultStatus = (
-            "failure" if (violations or has_critical) else ("warning" if damaged_units > 0 else "success")
+            "failure"
+            if (violations or has_critical)
+            else ("warning" if damaged_units > 0 else "success")
         )
         elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 3)
 

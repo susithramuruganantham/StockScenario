@@ -104,7 +104,9 @@ class ProductionDelayScenario:
                 ScenarioEvent(
                     event_type="production_schedule_delay",
                     module="production",
-                    severity="critical" if sla_breaches >= 2 else ("high" if sla_breaches == 1 else "medium"),
+                    severity="critical"
+                    if sla_breaches >= 2
+                    else ("high" if sla_breaches == 1 else "medium"),
                     timestamp=float(env.now),
                     affected_items=[o.order_id for o in target_orders],
                     impact_data={
@@ -165,10 +167,14 @@ class ProductionDelayScenario:
         )
         breach_ratio = sla_breaches / len(target_orders) if target_orders else 0.0
         customer_impact_score = round(
-            min(100.0, (avg_delay_days * 10.0) + (breach_ratio * 45.0) + (len(target_orders) * 3.0)),
+            min(
+                100.0, (avg_delay_days * 10.0) + (breach_ratio * 45.0) + (len(target_orders) * 3.0)
+            ),
             2,
         )
-        financial_impact = round(sla_breaches * 3500.0 + total_delayed_units * avg_delay_days * 2.5, 2)
+        financial_impact = round(
+            sla_breaches * 3500.0 + total_delayed_units * avg_delay_days * 2.5, 2
+        )
 
         violations: list[str] = []
         for order in orders:
@@ -181,7 +187,9 @@ class ProductionDelayScenario:
 
         has_critical = any(e.severity == "critical" for e in events)
         status: ResultStatus = (
-            "failure" if (violations or has_critical) else ("warning" if delay_days > 0 else "success")
+            "failure"
+            if (violations or has_critical)
+            else ("warning" if delay_days > 0 else "success")
         )
         elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 3)
 

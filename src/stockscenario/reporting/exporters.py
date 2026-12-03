@@ -108,7 +108,12 @@ class Exporter:
         for r in results:
             for k, v in r.metrics.items():
                 metric_rows.append(
-                    {"scenario_name": r.scenario_name, "module": r.module, "metric": k, "value": str(v)}
+                    {
+                        "scenario_name": r.scenario_name,
+                        "module": r.module,
+                        "metric": k,
+                        "value": str(v),
+                    }
                 )
             for e in r.events:
                 event_rows.append(
@@ -126,9 +131,9 @@ class Exporter:
 
         with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
             pd.DataFrame(summary_rows).to_excel(writer, sheet_name="Summary", index=False)
-            pd.DataFrame(metric_rows or [{"scenario_name": "", "metric": "", "value": ""}]).to_excel(
-                writer, sheet_name="Metrics", index=False
-            )
+            pd.DataFrame(
+                metric_rows or [{"scenario_name": "", "metric": "", "value": ""}]
+            ).to_excel(writer, sheet_name="Metrics", index=False)
             pd.DataFrame(event_rows or [{"scenario_name": "", "event_type": ""}]).to_excel(
                 writer, sheet_name="Events", index=False
             )

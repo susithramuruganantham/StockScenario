@@ -159,9 +159,7 @@ class ImpactAnalyzer:
             for data in cross_module_impact.values()
             if data["direct_events"] > 0 or data["cascaded_events"] > 0
         )
-        recovery_estimate = round(
-            max_recovery_days * (1.0 + 0.1 * max(0, impacted_modules - 1)), 2
-        )
+        recovery_estimate = round(max_recovery_days * (1.0 + 0.1 * max(0, impacted_modules - 1)), 2)
 
         analysis: dict[str, Any] = {
             "cross_module_impact": cross_module_impact,

@@ -65,7 +65,9 @@ def test_register_and_run_custom_scenario(engine: ScenarioEngine) -> None:
         module = "inventory"
         tags: ClassVar[list[str]] = ["custom", "outage"]
 
-        def run(self, state: Any = None, config: Settings | None = None, **kwargs: Any) -> ScenarioResult:
+        def run(
+            self, state: Any = None, config: Settings | None = None, **kwargs: Any
+        ) -> ScenarioResult:
             days = config.simulation_days if config else 10
             ev = ScenarioEvent(
                 event_type="power_outage",
@@ -125,7 +127,9 @@ def test_run_batch_enforces_max_scenarios_limit() -> None:
 
 
 def test_scenario_result_helpers_and_simpy_adapter() -> None:
-    critical = ScenarioEvent(event_type="crit", module="inventory", severity="critical", timestamp=1.0)
+    critical = ScenarioEvent(
+        event_type="crit", module="inventory", severity="critical", timestamp=1.0
+    )
     minor = ScenarioEvent(event_type="minor", module="inventory", severity="low", timestamp=2.0)
     res = ScenarioResult(
         scenario_name="test_res",

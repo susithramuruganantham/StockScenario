@@ -86,7 +86,9 @@ class StockShortageScenario:
 
                 unfulfilled_units = max(item.demand_rate, 10.0) * min(rec_days, cfg.simulation_days)
                 lost_sales_cost = unfulfilled_units * item.unit_cost * (1.0 + lost_sales_margin)
-                emergency_order_cost = item.reorder_quantity * item.unit_cost * emergency_premium_rate
+                emergency_order_cost = (
+                    item.reorder_quantity * item.unit_cost * emergency_premium_rate
+                )
                 item_financial = round(lost_sales_cost + emergency_order_cost, 2)
                 total_financial_impact += item_financial
 
@@ -153,7 +155,9 @@ class StockShortageScenario:
                 for batch in quality_batches:
                     if batch.product_id in selected_ids:
                         batch.status = "quarantined"
-                        batch.failure_reasons.append("Expedited substitute material inspection hold")
+                        batch.failure_reasons.append(
+                            "Expedited substitute material inspection hold"
+                        )
                         risky_batches.append(batch.batch_id)
 
                 if risky_batches:

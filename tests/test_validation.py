@@ -33,7 +33,9 @@ def baseline_and_severe_results() -> tuple[ScenarioResult, ScenarioResult]:
         module="inventory",
         status="failure",
         events=[
-            ScenarioEvent(event_type="stockout", module="inventory", severity="critical", timestamp=1.0),
+            ScenarioEvent(
+                event_type="stockout", module="inventory", severity="critical", timestamp=1.0
+            ),
             ScenarioEvent(event_type="halt", module="production", severity="high", timestamp=2.0),
         ],
         metrics={"financial_impact": 15000.0, "recovery_days": 7.0},
@@ -143,15 +145,15 @@ def test_validate_scenario_result_rules() -> None:
         violations=["Should not be success"],
         execution_time_ms=-1.0,
         simulation_days=0,
-        events=[
-            ScenarioEvent(event_type="e", module="inventory", severity="low", timestamp=-2.0)
-        ],
+        events=[ScenarioEvent(event_type="e", module="inventory", severity="low", timestamp=-2.0)],
     )
     issues = ValidationRules.validate_scenario_result(bad_result)
     assert len(issues) == 6
 
 
-def test_scenario_comparator(baseline_and_severe_results: tuple[ScenarioResult, ScenarioResult]) -> None:
+def test_scenario_comparator(
+    baseline_and_severe_results: tuple[ScenarioResult, ScenarioResult],
+) -> None:
     baseline, severe = baseline_and_severe_results
     comp = ScenarioComparator()
 

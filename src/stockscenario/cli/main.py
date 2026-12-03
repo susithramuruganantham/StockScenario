@@ -175,7 +175,9 @@ def demo_cmd() -> None:
 @app.command("validate")
 @click.argument(
     "module",
-    type=click.Choice(["inventory", "supplier", "production", "quality", "all"], case_sensitive=False),
+    type=click.Choice(
+        ["inventory", "supplier", "production", "quality", "all"], case_sensitive=False
+    ),
 )
 @click.option("--strict", is_flag=True, help="Treat warnings or non-empty violations as failure.")
 def validate_cmd(module: str, strict: bool) -> None:
@@ -195,7 +197,9 @@ def validate_cmd(module: str, strict: bool) -> None:
         for sup in state["suppliers"]:
             violations.extend(ValidationRules.validate_supplier(sup))
             if strict and sup.risk_level in ("high", "critical"):
-                violations.append(f"Strict[{sup.supplier_id}]: supplier risk_level is '{sup.risk_level}'.")
+                violations.append(
+                    f"Strict[{sup.supplier_id}]: supplier risk_level is '{sup.risk_level}'."
+                )
 
     if target in ("production", "all"):
         for order in state["production_orders"]:

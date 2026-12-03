@@ -90,7 +90,9 @@ class MachineFailureScenario:
                 cap_loss = machine.capacity_per_day * effective_down
                 lost_capacity += cap_loss
                 # Repair cost: base callout ($2,500) + $1,200/day downtime + capacity factor
-                repair_cost_estimate += 2500.0 + (down_days * 1200.0) + (machine.capacity_per_day * 15.0)
+                repair_cost_estimate += (
+                    2500.0 + (down_days * 1200.0) + (machine.capacity_per_day * 15.0)
+                )
                 sim_metrics["disruptions_triggered"] += 1
 
                 timeline.append(
@@ -122,7 +124,10 @@ class MachineFailureScenario:
                 )
 
             for order in orders:
-                if order.machine_id in failed_ids and order.status not in ("completed", "cancelled"):
+                if order.machine_id in failed_ids and order.status not in (
+                    "completed",
+                    "cancelled",
+                ):
                     if down_days > 0:
                         order.status = "delayed"
                         order.end_date += float(down_days)
@@ -137,7 +142,9 @@ class MachineFailureScenario:
                         timestamp=float(env.now),
                         affected_items=list(affected_order_ids),
                         impact_data={"delayed_order_count": len(affected_order_ids)},
-                        cascades_to=["inventory", "quality"] if cfg.enable_cross_module_impact else [],
+                        cascades_to=["inventory", "quality"]
+                        if cfg.enable_cross_module_impact
+                        else [],
                         description=f"{len(affected_order_ids)} production order(s) delayed due to equipment downtime.",
                     )
                 )
@@ -213,7 +220,9 @@ class MachineFailureScenario:
 
         has_critical = any(e.severity == "critical" for e in events)
         status: ResultStatus = (
-            "failure" if (violations or has_critical) else ("warning" if down_days > 0 else "success")
+            "failure"
+            if (violations or has_critical)
+            else ("warning" if down_days > 0 else "success")
         )
         elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 3)
 

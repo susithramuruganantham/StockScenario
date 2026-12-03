@@ -111,7 +111,9 @@ class BatchRejectionScenario:
                 if item is not None:
                     item.quantity_on_hand = max(0.0, round(item.quantity_on_hand - scrap_units, 2))
 
-                violations.extend(ValidationRules.validate_quality(batch, previous_status=prev_status))
+                violations.extend(
+                    ValidationRules.validate_quality(batch, previous_status=prev_status)
+                )
                 sim_metrics["disruptions_triggered"] += 1
                 timeline.append(
                     {
@@ -133,7 +135,9 @@ class BatchRejectionScenario:
                 ScenarioEvent(
                     event_type="quality_batch_rejection",
                     module="quality",
-                    severity="critical" if defect_rate >= 0.10 or len(rejected_batches) >= 2 else "high",
+                    severity="critical"
+                    if defect_rate >= 0.10 or len(rejected_batches) >= 2
+                    else "high",
                     timestamp=float(env.now),
                     affected_items=[b.batch_id for b in rejected_batches],
                     impact_data={
@@ -173,7 +177,10 @@ class BatchRejectionScenario:
                 impacted_orders: list[str] = []
                 for p_order in production_orders:
                     for mat_id, needed_qty in p_order.input_materials.items():
-                        if mat_id in matched_product_ids and inv_state.items[mat_id].quantity_on_hand < needed_qty:
+                        if (
+                            mat_id in matched_product_ids
+                            and inv_state.items[mat_id].quantity_on_hand < needed_qty
+                        ):
                             p_order.status = "delayed"
                             p_order.end_date += 2.0
                             impacted_orders.append(p_order.order_id)

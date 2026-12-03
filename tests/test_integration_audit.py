@@ -268,13 +268,19 @@ def test_deterministic_simulation_across_all_eight_scenarios() -> None:
         assert r1.status == r2.status
         assert r1.metrics == r2.metrics
         assert r1.violations == r2.violations
-        assert [(e.event_type, e.module, e.severity, e.timestamp, e.affected_items) for e in r1.events] == [
+        assert [
+            (e.event_type, e.module, e.severity, e.timestamp, e.affected_items) for e in r1.events
+        ] == [
             (e.event_type, e.module, e.severity, e.timestamp, e.affected_items) for e in r2.events
         ]
 
     # Different seeds should produce different selections on randomized shortage scenario
-    s_a = ScenarioEngine(Settings(simulation_days=25, random_seed=1)).run("stock_shortage", shortage_count=2)
-    s_b = ScenarioEngine(Settings(simulation_days=25, random_seed=99)).run("stock_shortage", shortage_count=2)
+    s_a = ScenarioEngine(Settings(simulation_days=25, random_seed=1)).run(
+        "stock_shortage", shortage_count=2
+    )
+    s_b = ScenarioEngine(Settings(simulation_days=25, random_seed=99)).run(
+        "stock_shortage", shortage_count=2
+    )
     assert s_a.metrics["affected_item_ids"] != s_b.metrics["affected_item_ids"]
 
 

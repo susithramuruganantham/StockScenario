@@ -12,7 +12,7 @@ _VALID_BATCH_TRANSITIONS: dict[str, set[str]] = {
     "pending": {"pending", "passed", "failed", "quarantined"},
     "quarantined": {"quarantined", "passed", "failed"},
     "failed": {"failed", "quarantined"},
-    "passed": {"passed", "quarantined"},
+    "passed": {"passed", "quarantined", "failed"},
 }
 
 _VALID_MODULES: set[str] = {"inventory", "supplier", "production", "quality", "general"}
@@ -85,9 +85,7 @@ class ValidationRules:
                 f"ProductionOrder[{oid}]: defect_rate ({order.defect_rate}) must be in [0, 1]."
             )
         if order.quantity <= 0:
-            violations.append(
-                f"ProductionOrder[{oid}]: quantity ({order.quantity}) must be > 0."
-            )
+            violations.append(f"ProductionOrder[{oid}]: quantity ({order.quantity}) must be > 0.")
         if order.actual_output < 0:
             violations.append(
                 f"ProductionOrder[{oid}]: actual_output ({order.actual_output}) must be >= 0."
@@ -104,9 +102,7 @@ class ValidationRules:
         bid = batch.batch_id
 
         if batch.quantity <= 0:
-            violations.append(
-                f"QualityBatch[{bid}]: quantity ({batch.quantity}) must be > 0."
-            )
+            violations.append(f"QualityBatch[{bid}]: quantity ({batch.quantity}) must be > 0.")
         if batch.defect_quantity < 0 or batch.defect_quantity > batch.quantity:
             violations.append(
                 f"QualityBatch[{bid}]: defect_quantity ({batch.defect_quantity}) must be between 0 and quantity ({batch.quantity})."

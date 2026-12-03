@@ -59,7 +59,9 @@ class OrderCancellationScenario:
 
         cancelled_ids = {s.supplier_id for s in cancelled_suppliers}
         backup_pool = [
-            s for s in suppliers if s.supplier_id not in cancelled_ids and s.reliability_score >= 0.6
+            s
+            for s in suppliers
+            if s.supplier_id not in cancelled_ids and s.reliability_score >= 0.6
         ]
 
         events: list[ScenarioEvent] = []
@@ -96,7 +98,11 @@ class OrderCancellationScenario:
 
                 sup.active_orders = []
                 sup.disruption_history.append(
-                    {"day": float(env.now), "type": "order_cancellation", "count": len(orders_to_cancel)}
+                    {
+                        "day": float(env.now),
+                        "type": "order_cancellation",
+                        "count": len(orders_to_cancel),
+                    }
                 )
 
                 for order in orders_to_cancel:

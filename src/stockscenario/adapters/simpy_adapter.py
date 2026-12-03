@@ -83,7 +83,9 @@ class SimpyAdapter(BaseAdapter):
         **kwargs: Any,
     ) -> Any:
         """Default SimPy process simulating daily demand, replenishment, and disruption injection."""
-        disruption_day = float(kwargs.get("disruption_day", min(1.0, max(0.0, duration_days - 0.5))))
+        disruption_day = float(
+            kwargs.get("disruption_day", min(1.0, max(0.0, duration_days - 0.5)))
+        )
         if disruption_day >= duration_days:
             disruption_day = max(0.0, duration_days - 0.5)
         scenario_name = getattr(scenario, "name", str(scenario))

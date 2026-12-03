@@ -83,7 +83,9 @@ class DeliveryDelayScenario:
                     item_id = str(order.get("item_id", ""))
                     if item_id and item_id in inv_state.items and item_id not in affected_item_ids:
                         affected_item_ids.append(item_id)
-                    order["expected_day"] = float(order.get("expected_day", sup.avg_lead_time_days)) + delay_days
+                    order["expected_day"] = (
+                        float(order.get("expected_day", sup.avg_lead_time_days)) + delay_days
+                    )
 
                 # Also match items linked to supplier_ids
                 for iid, item in inv_state.items.items():
@@ -104,7 +106,9 @@ class DeliveryDelayScenario:
                     ScenarioEvent(
                         event_type="supplier_delivery_delayed",
                         module="supplier",
-                        severity="critical" if delay_days >= 7 else ("high" if delay_days >= 3 else "medium"),
+                        severity="critical"
+                        if delay_days >= 7
+                        else ("high" if delay_days >= 3 else "medium"),
                         timestamp=float(env.now),
                         affected_items=list(affected_item_ids),
                         impact_data={
@@ -142,7 +146,9 @@ class DeliveryDelayScenario:
             # Expedited shipping penalty + inventory/production cascades
             for iid in affected_item_ids:
                 item = inv_state.items[iid]
-                financial_impact += item.reorder_quantity * item.unit_cost * 0.05 * (delay_days / 7.0)
+                financial_impact += (
+                    item.reorder_quantity * item.unit_cost * 0.05 * (delay_days / 7.0)
+                )
 
             if cfg.enable_cross_module_impact:
                 if rop_breached_items or stockout_item_ids:
@@ -168,7 +174,9 @@ class DeliveryDelayScenario:
                     )
 
                 for p_order in production_orders:
-                    if delay_days > 0 and any(iid in p_order.input_materials for iid in affected_item_ids):
+                    if delay_days > 0 and any(
+                        iid in p_order.input_materials for iid in affected_item_ids
+                    ):
                         p_order.status = "delayed"
                         p_order.end_date += float(delay_days)
                         affected_order_ids.append(p_order.order_id)
@@ -224,7 +232,9 @@ class DeliveryDelayScenario:
 
         has_critical = any(e.severity == "critical" for e in events)
         status: ResultStatus = (
-            "failure" if (violations or has_critical) else ("warning" if delay_days > 0 else "success")
+            "failure"
+            if (violations or has_critical)
+            else ("warning" if delay_days > 0 else "success")
         )
         elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 3)
 
