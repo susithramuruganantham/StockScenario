@@ -1,0 +1,111 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stockscenario"
+version = "0.1.0"
+description = "ERP Disruption Testing & Business Scenario Validation Toolkit"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "StockScenario Contributors" },
+]
+keywords = [
+    "erp",
+    "supply-chain",
+    "simulation",
+    "simpy",
+    "inventory",
+    "disruption-testing",
+    "validation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pandas>=2.0",
+    "pydantic>=2.0",
+    "simpy>=4.0",
+    "tabulate>=0.9",
+]
+
+[project.urls]
+# TODO: replace YOUR-USERNAME with the real GitHub account/organisation before publishing.
+# These are placeholders, not verified URLs.
+Homepage = "https://github.com/YOUR-USERNAME/stockscenario"
+Repository = "https://github.com/YOUR-USERNAME/stockscenario"
+Documentation = "https://github.com/YOUR-USERNAME/stockscenario/tree/main/docs"
+"Issue Tracker" = "https://github.com/YOUR-USERNAME/stockscenario/issues"
+Changelog = "https://github.com/YOUR-USERNAME/stockscenario/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.28"]
+stockpyl = ["stockpyl>=0.0.8"]
+charts = ["matplotlib>=3.7"]
+excel = ["openpyxl>=3.1"]
+all = [
+    "streamlit>=1.28",
+    "stockpyl>=0.0.8",
+    "matplotlib>=3.7",
+    "openpyxl>=3.1",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+stockscenario = "stockscenario.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stockscenario"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/docs",
+    "/dashboard",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
