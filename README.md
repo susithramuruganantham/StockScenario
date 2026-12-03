@@ -63,8 +63,8 @@ The Streamlit dashboard lives in the top-level `dashboard/` folder of the reposi
 installed wheel, so there is no dashboard command after `pip install stockscenario`. To use it, clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/stockscenario.git   # replace with the real repository URL
-cd stockscenario
+git clone https://github.com/susithramuruganantham/StockScenario.git
+cd StockScenario
 pip install -e ".[dashboard]"
 streamlit run dashboard/app.py
 ```

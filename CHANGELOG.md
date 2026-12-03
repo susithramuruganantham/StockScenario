@@ -6,7 +6,7 @@ All notable changes to StockScenario are documented in this file.
 
 ### Changed
 - `stockscenario.__version__` and `stockscenario version` now read the installed distribution metadata (fallback `0.1.0` in an uninstalled source tree).
-- Added `[project.urls]` placeholders (to be replaced before publishing) and aligned mypy's `python_version` with `requires-python`.
+- Added `[project.urls]` pointing to the GitHub repository and aligned mypy's `python_version` with `requires-python`.
 - Documented the Streamlit dashboard as a source-checkout feature; it is not packaged in the wheel.
 
 ## [0.1.0] - 2026-11-30

@@ -45,13 +45,11 @@ dependencies = [
 ]
 
 [project.urls]
-# TODO: replace YOUR-USERNAME with the real GitHub account/organisation before publishing.
-# These are placeholders, not verified URLs.
-Homepage = "https://github.com/YOUR-USERNAME/stockscenario"
-Repository = "https://github.com/YOUR-USERNAME/stockscenario"
-Documentation = "https://github.com/YOUR-USERNAME/stockscenario/tree/main/docs"
-"Issue Tracker" = "https://github.com/YOUR-USERNAME/stockscenario/issues"
-Changelog = "https://github.com/YOUR-USERNAME/stockscenario/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/susithramuruganantham/StockScenario"
+Repository = "https://github.com/susithramuruganantham/StockScenario"
+Documentation = "https://github.com/susithramuruganantham/StockScenario/tree/main/docs"
+"Issue Tracker" = "https://github.com/susithramuruganantham/StockScenario/issues"
+Changelog = "https://github.com/susithramuruganantham/StockScenario/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dashboard = ["streamlit>=1.28"]

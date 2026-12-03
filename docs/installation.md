@@ -39,8 +39,8 @@ pip install "stockscenario[all]"
 Clone the repository and install in editable mode with development dependencies (`pytest`, `pytest-cov`, `black`, `ruff`, `mypy`):
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/stockscenario.git  # replace with the real repository URL
-cd stockscenario
+git clone https://github.com/susithramuruganantham/StockScenario.git
+cd StockScenario
 pip install -e ".[dev]"
 ```
 
